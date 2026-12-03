@@ -1,0 +1,21 @@
+# broken.yaml: this manifest has an indentation mistake on purpose (look at "ports").
+# Try: kubectl apply -f broken.yaml 2>&1 | python explain.py
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: broken-web
+  template:
+    metadata:
+      labels:
+        app: broken-web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+         ports:
+        - containerPort: 80

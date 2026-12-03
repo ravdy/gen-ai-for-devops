@@ -1,0 +1,13 @@
+# Python packages for all local labs. Install with: pip install -r requirements.txt
+# (The anomaly detector and fine-tuning labs run in Google Colab and install their own packages.)
+ollama
+anthropic
+openai
+boto3
+python-dotenv
+pydantic
+chromadb
+pyyaml
+kubernetes
+mcp
+slack_bolt

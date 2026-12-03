@@ -1,0 +1,17 @@
+# Broken on purpose: the liveness probe checks a path that returns 404 -> restarts
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web-failing-probe}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web-failing-probe}}
+  template:
+    metadata: {labels: {app: web-failing-probe}}
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        livenessProbe:
+          httpGet: {path: /healthz, port: 80}
+          initialDelaySeconds: 5
+          periodSeconds: 5

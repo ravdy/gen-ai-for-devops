@@ -1,0 +1,14 @@
+# config.yaml: AI gateway (LiteLLM) with two model names and a fallback
+model_list:
+  - model_name: fast                     # the name apps ask for
+    litellm_params:
+      model: ollama/llama3.2:1b
+      api_base: http://localhost:11434
+  - model_name: smart
+    litellm_params:
+      model: ollama/llama3.2:3b          # free track; or a hosted model such as anthropic/<model-id>
+      api_base: http://localhost:11434
+router_settings:
+  fallbacks: [{"smart": ["fast"]}]       # if smart fails, try fast
+general_settings:
+  master_key: sk-local-dev               # demo only; use a real secret in production

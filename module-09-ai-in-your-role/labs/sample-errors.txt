@@ -1,0 +1,5 @@
+412 checkout-api ERROR OOMKilled: container checkout exceeded memory limit 256Mi
+388 checkout-api ERROR upstream connect error or disconnect/reset before headers
+120 cart-api ERROR timeout after 30s calling checkout-api
+ 45 checkout-api ERROR readiness probe failed: HTTP probe failed with statuscode: 503
+ 12 payments-api WARN retrying request to checkout-api (attempt 3)

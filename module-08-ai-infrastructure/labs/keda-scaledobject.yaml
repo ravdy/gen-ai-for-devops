@@ -1,0 +1,15 @@
+# keda-scaledobject.yaml: example only. Scales a vLLM deployment on queue length.
+# Needs KEDA, Prometheus and a deployment named "vllm"; read it in the lecture, do not apply it to the Ollama lab.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: vllm-scaler, namespace: ai-serving}
+spec:
+  scaleTargetRef: {name: vllm}
+  minReplicaCount: 1          # keep one warm to avoid cold starts
+  maxReplicaCount: 4
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus.monitoring:9090
+      query: sum(vllm:num_requests_waiting)
+      threshold: '5'

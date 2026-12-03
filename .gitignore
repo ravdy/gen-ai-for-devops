@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Lab outputs
+vectordb/
+*.joblib
+alert-lora/
+error.txt
+errors.txt
+review.md
+diff.txt

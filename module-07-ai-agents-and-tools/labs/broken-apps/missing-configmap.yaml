@@ -1,0 +1,17 @@
+# Broken on purpose: refers to a ConfigMap that does not exist -> CreateContainerConfigError
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api-missing-config}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: api-missing-config}}
+  template:
+    metadata: {labels: {app: api-missing-config}}
+    spec:
+      containers:
+      - name: api
+        image: nginx:1.27
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef: {name: api-config, key: DB_HOST}

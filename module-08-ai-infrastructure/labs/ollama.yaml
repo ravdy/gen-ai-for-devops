@@ -1,0 +1,39 @@
+# ollama.yaml: serve a small model on Kubernetes (CPU). First: kubectl create namespace ai-serving
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: model-cache, namespace: ai-serving}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 10Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ollama, namespace: ai-serving}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ollama}}
+  template:
+    metadata: {labels: {app: ollama}}
+    spec:
+      containers:
+      - name: ollama
+        image: ollama/ollama:latest      # pin a version in real projects
+        ports: [{containerPort: 11434}]
+        resources:
+          requests: {cpu: '2', memory: 4Gi}
+          limits: {cpu: '4', memory: 6Gi}
+          # GPU nodes: add  nvidia.com/gpu: 1  under limits
+        readinessProbe:
+          httpGet: {path: /, port: 11434}
+          initialDelaySeconds: 10
+        volumeMounts: [{name: cache, mountPath: /root/.ollama}]
+      volumes:
+      - name: cache
+        persistentVolumeClaim: {claimName: model-cache}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ollama, namespace: ai-serving}
+spec:
+  selector: {app: ollama}
+  ports: [{port: 11434, targetPort: 11434}]

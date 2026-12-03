@@ -1,0 +1,27 @@
+# Copy to .github/workflows/ai-review.yaml in your own repo.
+# Needs repository secret ANTHROPIC_API_KEY and variable ANTHROPIC_MODEL.
+name: ai-review
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with: {fetch-depth: 0}
+    - name: Collect infra diff
+      run: |
+        git diff origin/${{ github.base_ref }}...HEAD -- '*.tf' '*.yaml' '*.yml' 'Dockerfile' \
+          | head -c 30000 > diff.txt
+    - name: Ask the model
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      run: |
+        pip install anthropic
+        python .github/scripts/review.py diff.txt > review.md
+    - name: Comment on PR
+      env: {GH_TOKEN: '${{ github.token }}'}
+      run: gh pr comment ${{ github.event.pull_request.number }} --body-file review.md
