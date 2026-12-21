@@ -1,6 +1,6 @@
 # Lab Setup Guide
 
-Do this once, before lecture 1.9 (Your first AI call). It takes about 30 to 45 minutes, mostly waiting for downloads. Everything here is free.
+Do this once, before lecture 1.10 (Your first AI call). It takes about 30 to 45 minutes, mostly waiting for downloads. Everything here is free.
 
 **Jump to your operating system:** [Windows](#windows-10-or-11) · [macOS](#macos) · [Linux (Ubuntu)](#linux-ubuntu-2204-or-2404) · then [everyone](#everyone-create-a-cluster-pull-a-model-and-get-the-course-files)
 
@@ -23,10 +23,10 @@ Do this once, before lecture 1.9 (Your first AI call). It takes about 30 to 45 m
 | Tool | What it is for | First used |
 |------|----------------|------------|
 | Git | Download the course files | Now |
-| Docker | Runs containers; kind runs Kubernetes inside Docker | Lecture 1.8 |
-| kubectl | Talks to Kubernetes | Lecture 1.8 |
-| kind | A local Kubernetes cluster on your laptop | Lecture 1.8 |
-| Ollama | Runs AI models locally, for free | Lecture 1.8 |
+| Docker | Runs containers; kind runs Kubernetes inside Docker | Lecture 1.9 |
+| kubectl | Talks to Kubernetes | Lecture 1.9 |
+| kind | A local Kubernetes cluster on your laptop | Lecture 1.9 |
+| Ollama | Runs AI models locally, for free | Lecture 1.9 |
 | Python 3.10+ | Runs the lab code | Module 5 |
 | VS Code | Code editor | Module 5 |
 | jq, curl | Read JSON from model APIs in the demos | Module 2 |

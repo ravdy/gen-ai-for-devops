@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 1. **Fork this repo.** Click **Fork** at the top of this page. Your fork is your own copy: you run the labs in it and commit your work to it.
-2. **Set up your machine** with [SETUP.md](SETUP.md): Windows, macOS and Linux (lectures 1.5 to 1.8, 30 to 45 minutes, once).
+2. **Set up your machine** with [SETUP.md](SETUP.md): Windows, macOS and Linux (lectures 1.6 to 1.9, 30 to 45 minutes, once).
 3. **Clone your fork and check your setup:**
 
    ```bash
@@ -70,7 +70,7 @@ git push
 
 ## Lecture Map
 
-Lecture numbers match the videos. Lectures 1.5, 1.6 and 1.7 are one setup video per operating system: watch only yours.
+Lecture numbers match the videos. Lectures 1.6, 1.7 and 1.8 are one setup video per operating system: watch only yours.
 
 **Module 01: [Why AI Matters for Cloud, DevOps & SRE Engineers](module-01-why-ai-matters/)**
 
@@ -80,11 +80,12 @@ Lecture numbers match the videos. Lectures 1.5, 1.6 and 1.7 are one setup video 
 | 1.2 | How AI is changing infra roles | - |
 | 1.3 | New roles on the market | - |
 | 1.4 | Course roadmap, capstone preview and lab setup overview | - |
-| 1.5 | Set up your lab machine: Windows (WSL2) | - |
-| 1.6 | Set up your lab machine: macOS | - |
-| 1.7 | Set up your lab machine: Linux (Ubuntu) | - |
-| 1.8 | Finish the setup: cluster, models and course files | repo root: `SETUP.md`, `requirements.txt`, `.env.example`, `scripts/check-setup.sh` |
-| 1.9 | Your first AI call | commands only (in the module notes) |
+| 1.5 | How to use this course and its resources | this README |
+| 1.6 | Set up your lab machine: Windows (WSL2) | - |
+| 1.7 | Set up your lab machine: macOS | - |
+| 1.8 | Set up your lab machine: Linux (Ubuntu) | - |
+| 1.9 | Finish the setup: cluster, models and course files | repo root: `SETUP.md`, `requirements.txt`, `.env.example`, `scripts/check-setup.sh` |
+| 1.10 | Your first AI call | commands only (in the module notes) |
 
 **Module 02: [Core AI Concepts, Without the Math](module-02-core-ai-concepts/)**
 
