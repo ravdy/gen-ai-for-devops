@@ -1,6 +1,6 @@
 # Lab Setup Guide
 
-Do this once, before lecture 1.8. It takes about 30 to 45 minutes, mostly waiting for downloads. Everything here is free.
+Do this once, before lecture 1.9 (Your first AI call). It takes about 30 to 45 minutes, mostly waiting for downloads. Everything here is free.
 
 **Jump to your operating system:** [Windows](#windows-10-or-11) · [macOS](#macos) · [Linux (Ubuntu)](#linux-ubuntu-2204-or-2404) · then [everyone](#everyone-create-a-cluster-pull-a-model-and-get-the-course-files)
 
@@ -29,6 +29,7 @@ Do this once, before lecture 1.8. It takes about 30 to 45 minutes, mostly waitin
 | Ollama | Runs AI models locally, for free | Lecture 1.8 |
 | Python 3.10+ | Runs the lab code | Module 5 |
 | VS Code | Code editor | Module 5 |
+| jq, curl | Read JSON from model APIs in the demos | Module 2 |
 | Node.js (optional) | The MCP Inspector tool | Module 7 |
 
 ```mermaid
@@ -105,7 +106,7 @@ brew --version
 ### Step 2: Install Python, Git, kubectl and kind
 
 ```bash
-brew install python git kubectl kind
+brew install python git kubectl kind jq
 python3 --version
 git --version
 kubectl version --client
@@ -137,7 +138,7 @@ ollama --version
 
 ```bash
 sudo apt update
-sudo apt install -y python3 python3-venv python3-pip git curl ca-certificates
+sudo apt install -y python3 python3-venv python3-pip git curl jq bc ca-certificates
 python3 --version     # must be 3.10 or newer
 git --version
 ```
@@ -214,9 +215,11 @@ ollama run llama3.2:3b "Say hello in one short sentence"
 
 ### 4. Get the course files
 
+First make your own copy of the course repo: open [github.com/ravdy/gen-ai-for-devops](https://github.com/ravdy/gen-ai-for-devops) and click **Fork**. You will commit your lab work to your fork as you go.
+
 ```bash
-git clone https://github.com/<your-github-username>/ai-fundamentals-for-devops.git
-cd ai-fundamentals-for-devops
+git clone https://github.com/<your-github-username>/gen-ai-for-devops.git
+cd gen-ai-for-devops
 
 python3 -m venv .venv
 source .venv/bin/activate          # run this every time you open a new terminal

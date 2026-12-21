@@ -1,0 +1,1 @@
+Give one kubectl command to restart all pods in the namespace payments. Reply with the command only.

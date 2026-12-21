@@ -1,0 +1,5 @@
+14:02:11 ERROR auth: login failed for asha@example.com from 10.20.3.41
+14:02:12 WARN  s3: AccessDenied for key AKIAIOSFODNN7EXAMPLE
+14:02:15 DEBUG http: Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.demo.sig
+14:02:19 ERROR db: connect failed, url=postgres://app:Sup3rS3cret@db:5432/shop
+14:02:20 INFO  checkout: order 8812 paid by card ending 4242

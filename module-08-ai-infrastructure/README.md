@@ -1,6 +1,6 @@
 # Module 08: AI Infrastructure Fundamentals
 
-**Duration:** ~91 minutes | **Level:** Intermediate | **Hands-on:** Serve an open model on Kubernetes + run an AI gateway
+**Video:** about 16 minutes | **Level:** Intermediate | **Hands-on:** Serve an open model on Kubernetes + run an AI gateway
 
 ## Overview
 
@@ -23,17 +23,17 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 8.1 | Why GPUs: CPU vs GPU for AI workloads | 8 min |
-| 8.2 | Sizing: how much memory a model needs | 10 min |
-| 8.3 | Model serving engines | 10 min |
-| 8.4 | Serving on Kubernetes (incl. DRA and inference gateways) | 12 min |
-| 8.5 | Demo: serve a small open model on Kubernetes | 15 min |
-| 8.6 | Autoscaling inference | 8 min |
-| 8.7 | AI gateways: one front door for every model | 12 min |
-| 8.8 | Observability for LLM workloads | 8 min |
-| 8.9 | FinOps for AI | 8 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 8.1 | Why GPUs: CPU vs GPU for AI workloads | - |
+| 8.2 | Sizing: how much memory a model needs | - |
+| 8.3 | Model serving engines | - |
+| 8.4 | Serving on Kubernetes, with DRA and inference gateways | - |
+| 8.5 | Demo: serve a small open model on Kubernetes | [`08-05-serve-a-model-on-kubernetes/`](08-05-serve-a-model-on-kubernetes/) |
+| 8.6 | Autoscaling inference | [`08-06-autoscaling-inference/`](08-06-autoscaling-inference/) |
+| 8.7 | AI gateways: one front door for every model | - |
+| 8.8 | Lab: run an AI gateway locally | [`08-08-ai-gateway/`](08-08-ai-gateway/) |
+| 8.9 | Observability and FinOps for LLM workloads | - |
 
 ## Key Concepts
 
@@ -171,20 +171,20 @@ flowchart LR
 
 **Goal:** Deploy a small open model on Kubernetes and call it through an OpenAI-compatible API.
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`08-05-serve-a-model-on-kubernetes/`](08-05-serve-a-model-on-kubernetes/), [`08-06-autoscaling-inference/`](08-06-autoscaling-inference/), [`08-08-ai-gateway/`](08-08-ai-gateway/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
 
 ```bash
-cd module-08-ai-infrastructure/labs
+cd module-08-ai-infrastructure/08-05-serve-a-model-on-kubernetes
 kubectl create namespace ai-serving
 kubectl apply -f ollama.yaml
 ```
 
 | File | What it is |
 |------|------------|
-| `ollama.yaml` | PVC, Deployment and Service for Ollama on Kubernetes |
-| `keda-scaledobject.yaml` | Example queue-based autoscaler (read only, not applied in the lab) |
-| `gateway/config.yaml` | AI gateway config with two models and a fallback |
-| `gateway/call_gateway.py` | Calls the gateway like any OpenAI-compatible API |
+| `08-05-serve-a-model-on-kubernetes/ollama.yaml` | PVC, Deployment and Service for Ollama on Kubernetes |
+| `08-06-autoscaling-inference/keda-scaledobject.yaml` | Example queue-based autoscaler (read only, not applied in the lab) |
+| `08-08-ai-gateway/config.yaml` | AI gateway config with two models and a fallback |
+| `08-08-ai-gateway/call_gateway.py` | Calls the gateway like any OpenAI-compatible API |
 
 
 > To avoid GPU costs, this lab uses a **small quantized model on CPU**. The manifests include a commented GPU configuration for when you run on GPU nodes.
@@ -233,7 +233,7 @@ general_settings:
 **2. Start the gateway** (Ollama must be running on your machine)
 
 ```bash
-cd module-08-ai-infrastructure/labs/gateway
+cd module-08-ai-infrastructure/08-08-ai-gateway
 pip install 'litellm[proxy]'
 litellm --config config.yaml --port 4000     # leave this running
 ```

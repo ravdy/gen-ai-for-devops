@@ -1,6 +1,6 @@
 # Module 07: AI Agents & Tool Use
 
-**Duration:** ~75 minutes | **Level:** Intermediate | **Hands-on:** Read-only Kubernetes agent + MCP server
+**Video:** about 15 minutes | **Level:** Intermediate | **Hands-on:** Read-only Kubernetes agent + MCP server
 
 ## Overview
 
@@ -20,15 +20,15 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 7.1 | From chatbot to agent | 7 min |
-| 7.2 | Tool and function calling explained | 10 min |
-| 7.3 | The agent loop: reason, act, observe | 8 min |
-| 7.4 | MCP (Model Context Protocol): what it is and why it matters | 10 min |
-| 7.5 | Hands-on: turn your tools into an MCP server | 10 min |
-| 7.6 | Lab: read-only Kubernetes troubleshooting agent | 20 min |
-| 7.7 | Guardrails | 10 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 7.1 | From chatbot to agent | - |
+| 7.2 | Tool and function calling explained | - |
+| 7.3 | The agent loop: reason, act, observe | - |
+| 7.4 | MCP (Model Context Protocol): what it is and why it matters | - |
+| 7.5 | Hands-on: turn your tools into an MCP server | [`07-05-kubernetes-agent/`](07-05-kubernetes-agent/) `k8s_mcp.py`, `mcp_client.py` |
+| 7.6 | Lab: read-only Kubernetes troubleshooting agent | [`07-05-kubernetes-agent/`](07-05-kubernetes-agent/) `agent.py` (same folder as 7.5) |
+| 7.7 | Guardrails for operational agents | - |
 
 Agent frameworks are covered as reading notes in this README, because the landscape changes too fast for video.
 
@@ -148,16 +148,18 @@ Frameworks help with the loop, memory, multi-step workflows and multi-agent coor
 
 **Goal:** Build an agent that investigates Kubernetes issues using only read-only tools.
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`07-05-kubernetes-agent/`](07-05-kubernetes-agent/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
 
 ```bash
-cd module-07-ai-agents-and-tools/labs
+cd module-07-ai-agents-and-tools/07-05-kubernetes-agent
 kubectl create namespace demo
 kubectl apply -n demo -f broken-apps/
 kubectl apply -f readonly-rbac.yaml
 python agent.py
 
-# MCP server (needs Node.js, see SETUP.md)
+# MCP server (lecture 7.5): list its tools and call one
+python mcp_client.py demo
+# or explore it in the MCP Inspector (needs Node.js, see SETUP.md)
 npx @modelcontextprotocol/inspector python k8s_mcp.py
 ```
 
@@ -175,7 +177,7 @@ npx @modelcontextprotocol/inspector python k8s_mcp.py
 
 - A local cluster (kind, minikube or k3d)
 - A dedicated ServiceAccount with a **read-only** Role or ClusterRole
-- Deploy the broken sample workloads from `labs/broken-apps/` (bad image tag, missing ConfigMap, failing probe, OOMKilled)
+- Deploy the broken sample workloads from `07-05-kubernetes-agent/broken-apps/` (bad image tag, missing ConfigMap, failing probe, OOMKilled)
 
 **Tools to implement:**
 

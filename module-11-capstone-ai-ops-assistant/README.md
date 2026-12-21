@@ -1,6 +1,6 @@
 # Module 11: Capstone, the AI Ops Assistant
 
-**Duration:** ~100 minutes | **Level:** Intermediate | **Hands-on:** End-to-end build and deployment
+**Video:** about 29 minutes | **Level:** Intermediate | **Hands-on:** End-to-end build and deployment
 
 ## Overview
 
@@ -21,16 +21,16 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 11.1 | Architecture walkthrough | 8 min |
-| 11.2 | Build the RAG component | 15 min |
-| 11.3 | Add agent tools for live cluster and cloud status | 15 min |
-| 11.4 | Containerize the application | 10 min |
-| 11.5 | Helm chart and Kubernetes deployment | 15 min |
-| 11.6 | CI/CD with GitHub Actions and ArgoCD | 15 min |
-| 11.7 | Monitoring with Prometheus and Grafana | 12 min |
-| 11.8 | Security hardening and final demo | 10 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 11.1 | Architecture walkthrough | - |
+| 11.2 | Build the RAG component | [`ai-ops-assistant/`](ai-ops-assistant/) `ingest/`, `app/ask.py`, `app/main.py`, `app/eval.py` |
+| 11.3 | Add agent tools for live cluster status | [`ai-ops-assistant/`](ai-ops-assistant/) `app/router.py`, `app/agent.py`, `app/redact.py` |
+| 11.4 | Containerize the application | [`ai-ops-assistant/`](ai-ops-assistant/) `Dockerfile`, `.dockerignore`, `.trivyignore` |
+| 11.5 | Helm chart and Kubernetes deployment | [`ai-ops-assistant/`](ai-ops-assistant/) `chart/` |
+| 11.6 | CI/CD with GitHub Actions and ArgoCD | [`ai-ops-assistant/`](ai-ops-assistant/) `.github/workflows/ci.yaml`, `deploy/argocd-app.yaml` |
+| 11.7 | Monitoring with Prometheus and Grafana | [`ai-ops-assistant/`](ai-ops-assistant/) `app/metrics.py`, `monitoring/`, `chart/templates/servicemonitor.yaml` |
+| 11.8 | Security hardening and final demo | [`ai-ops-assistant/`](ai-ops-assistant/) `chart/templates/networkpolicy.yaml` |
 
 ## Architecture
 
@@ -60,15 +60,17 @@ flowchart LR
 
 ## Build Guide
 
-**Starting point:** create a new folder (or a new GitHub repo) called `ai-ops-assistant`, then copy in the pieces you already built:
+**Reference solution:** the full, tested project from the videos is in [`ai-ops-assistant/`](ai-ops-assistant/). Build your own first, then compare.
+
+**Starting point:** create a new folder (or a new GitHub repo) called `my-ai-ops-assistant`, then copy in the pieces you already built. Run this from the root of your copy of the course repo:
 
 ```bash
-mkdir -p ai-ops-assistant/app ai-ops-assistant/ingest ai-ops-assistant/docs
-cp module-06-rag/labs/{ask.py,llm.py} ai-ops-assistant/app/
-cp module-06-rag/labs/ingest.py ai-ops-assistant/ingest/
-cp module-06-rag/labs/sample-docs/*.md ai-ops-assistant/docs/
-cp module-07-ai-agents-and-tools/labs/agent.py ai-ops-assistant/app/
-cp module-10-security-governance/labs/redact.py ai-ops-assistant/app/
+mkdir -p my-ai-ops-assistant/app my-ai-ops-assistant/ingest my-ai-ops-assistant/docs
+cp module-06-rag/06-05-runbook-assistant/{ask.py,llm.py} my-ai-ops-assistant/app/
+cp module-06-rag/06-05-runbook-assistant/ingest.py my-ai-ops-assistant/ingest/
+cp module-06-rag/06-05-runbook-assistant/sample-docs/*.md my-ai-ops-assistant/docs/
+cp module-07-ai-agents-and-tools/07-05-kubernetes-agent/agent.py my-ai-ops-assistant/app/
+cp module-10-security-governance/10-03-secrets-and-pii-redaction/redact.py my-ai-ops-assistant/app/
 ```
 
 Then follow the steps below to turn them into one service.

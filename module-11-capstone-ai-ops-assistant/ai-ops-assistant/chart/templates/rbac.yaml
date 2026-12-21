@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: {{ .Release.Name }}}
+{{- range .Values.watchNamespaces }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $.Release.Name }}-readonly, namespace: {{ . }}}
+rules:
+- apiGroups: ['']
+  resources: [pods, pods/log, events]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $.Release.Name }}-readonly, namespace: {{ . }}}
+subjects: [{kind: ServiceAccount, name: {{ $.Release.Name }}, namespace: {{ $.Release.Namespace }}}]
+roleRef: {kind: Role, name: {{ $.Release.Name }}-readonly, apiGroup: rbac.authorization.k8s.io}
+{{- end }}

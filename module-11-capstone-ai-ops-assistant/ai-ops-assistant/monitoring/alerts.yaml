@@ -1,0 +1,15 @@
+# monitoring/alerts.yaml: two alerts every AI service needs
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: {name: ai-ops-assistant}
+spec:
+  groups:
+  - name: ai-ops-assistant
+    rules:
+    - alert: AssistantHighErrorRate
+      expr: sum(rate(assistant_requests_total{status="error"}[5m])) / sum(rate(assistant_requests_total[5m])) > 0.05
+      for: 10m
+      labels: {severity: page}
+    - alert: AssistantDailyCostOverBudget
+      expr: sum(increase(assistant_llm_cost_usd_total[24h])) > 5
+      labels: {severity: ticket}

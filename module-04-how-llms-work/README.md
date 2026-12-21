@@ -1,6 +1,6 @@
 # Module 04: How LLMs Actually Work
 
-**Duration:** ~66 minutes | **Level:** Beginner | **Hands-on:** Tokenizer demo, cost calculation, vision demo | **Quiz:** 10 questions
+**Video:** about 14 minutes | **Level:** Beginner | **Hands-on:** Tokenizer demo, cost calculation, vision demo | **Quiz:** 10 questions
 
 ## Overview
 
@@ -24,17 +24,15 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 4.1 | What an LLM is: next-token prediction | 8 min |
-| 4.2 | Tokens and tokenization | 8 min |
-| 4.3 | Context windows | 4 min |
-| 4.4 | Embeddings: meaning as vectors | 8 min |
-| 4.5 | Transformers and attention, in brief | 4 min |
-| 4.6 | Pretraining, fine-tuning and reasoning models | 8 min |
-| 4.7 | Randomness and hallucinations: why output needs checking | 9 min |
-| 4.8 | Tokens = cost and latency | 8 min |
-| 4.9 | Beyond text: multimodal, image and speech models | 9 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 4.1 | What an LLM is: next-token prediction | - |
+| 4.2 | Tokens, tokenization and context windows | [`04-02-tokens-and-context-windows/`](04-02-tokens-and-context-windows/) |
+| 4.3 | Embeddings: meaning as vectors | - |
+| 4.4 | Transformers, pretraining, fine-tuning and reasoning models | - |
+| 4.5 | Randomness and hallucinations: why output needs checking | [`04-05-randomness-and-hallucinations/`](04-05-randomness-and-hallucinations/) |
+| 4.6 | Tokens = cost and latency | [`04-06-tokens-cost-and-latency/`](04-06-tokens-cost-and-latency/) |
+| 4.7 | Beyond text: multimodal, image and speech models | [`04-07-multimodal/`](04-07-multimodal/) |
 
 ## Key Concepts
 
@@ -191,7 +189,7 @@ Look up current per-million-token pricing for two models (one large, one small) 
 
 **Discussion:** How would you cut this cost by 80%? (Hints: a smaller model, a shorter prompt, deduplicating alerts, prompt caching, batching.)
 
-**Part 3: Ask a model about a dashboard screenshot** (optional, uses a hosted vision model: `labs/vision.py`)
+**Part 3: Ask a model about a dashboard screenshot** (optional, uses a hosted vision model: [`04-07-multimodal/vision.py`](04-07-multimodal/vision.py))
 
 Export a Grafana panel as a PNG (or take a screenshot), save it as `grafana.png`, and run:
 

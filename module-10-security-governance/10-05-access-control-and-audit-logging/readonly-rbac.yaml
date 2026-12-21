@@ -1,0 +1,18 @@
+# readonly-rbac.yaml: a ServiceAccount that can only read pods, logs, events and configmaps in "demo"
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ai-agent, namespace: demo}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: ai-agent-readonly, namespace: demo}
+rules:
+- apiGroups: ['']
+  resources: [pods, pods/log, events, configmaps]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ai-agent-readonly, namespace: demo}
+subjects: [{kind: ServiceAccount, name: ai-agent, namespace: demo}]
+roleRef: {kind: Role, name: ai-agent-readonly, apiGroup: rbac.authorization.k8s.io}

@@ -1,0 +1,6 @@
+{"time":"2026-12-21T14:05:11Z","user":"asha@example.com","model":"small-fast","tool":"get_pod_logs","args":{"namespace":"payments"},"status":"ok","tokens":2042}
+{"time":"2026-12-21T14:05:40Z","user":"asha@example.com","model":"small-fast","tool":"get_events","args":{"namespace":"payments"},"status":"ok","tokens":1310}
+{"time":"2026-12-21T14:07:02Z","user":"sam@example.com","model":"smart","tool":"get_pods","args":{"namespace":"checkout"},"status":"ok","tokens":980}
+{"time":"2026-12-21T14:09:15Z","user":"sam@example.com","model":"smart","tool":"delete_pod","args":{"namespace":"checkout"},"status":"denied","tokens":1105}
+{"time":"2026-12-21T14:12:48Z","user":"priya@example.com","model":"smart","tool":"get_pod_logs","args":{"namespace":"payments"},"status":"ok","tokens":2210}
+{"time":"2026-12-21T14:15:30Z","user":"asha@example.com","model":"small-fast","tool":"get_pods","args":{"namespace":"payments"},"status":"ok","tokens":870}

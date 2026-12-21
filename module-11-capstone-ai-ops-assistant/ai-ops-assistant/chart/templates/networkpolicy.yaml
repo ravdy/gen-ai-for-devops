@@ -1,0 +1,10 @@
+# Egress only to DNS, the Kubernetes API and the model provider (HTTPS). Everything else is blocked.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ .Release.Name }}}
+spec:
+  podSelector: {matchLabels: {app: {{ .Release.Name }}}}
+  policyTypes: [Egress]
+  egress:
+  - ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+  - ports: [{port: 443}, {port: 6443}, {port: 11434}]

@@ -1,6 +1,6 @@
 # Module 10: Security, Governance & Responsible AI
 
-**Duration:** ~50 minutes | **Level:** Intermediate | **Hands-on:** Prompt injection demo | **Quiz:** 8 questions
+**Video:** about 20 minutes | **Level:** Intermediate | **Hands-on:** Prompt injection demo | **Quiz:** 8 questions
 
 ## Overview
 
@@ -19,14 +19,14 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 10.1 | The AI threat landscape | 6 min |
-| 10.2 | Prompt injection, with a live demo | 10 min |
-| 10.3 | Data leakage, secrets and PII in prompts | 8 min |
-| 10.4 | OWASP Top 10 for LLM Applications (2026) and Agentic Applications | 12 min |
-| 10.5 | Access control and audit logging for AI systems | 7 min |
-| 10.6 | Governance, company AI policies and regulation overview | 7 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 10.1 | The AI threat landscape | - |
+| 10.2 | Prompt injection, with a live demo | [`10-02-prompt-injection/`](10-02-prompt-injection/) |
+| 10.3 | Data leakage: secrets and PII in prompts | [`10-03-secrets-and-pii-redaction/`](10-03-secrets-and-pii-redaction/) |
+| 10.4 | OWASP Top 10 for LLM and agentic applications | - |
+| 10.5 | Access control and audit logging for AI systems | [`10-05-access-control-and-audit-logging/`](10-05-access-control-and-audit-logging/) |
+| 10.6 | Governance, company AI policies and a security checklist | - |
 
 ## Key Concepts
 
@@ -55,18 +55,25 @@ Indirect injection is the bigger risk for ops tools, because agents read logs, t
 
 ## Demo: Prompt Injection Against the Triage Agent
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`10-02-prompt-injection/`](10-02-prompt-injection/), [`10-03-secrets-and-pii-redaction/`](10-03-secrets-and-pii-redaction/), [`10-05-access-control-and-audit-logging/`](10-05-access-control-and-audit-logging/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lecture's folder:
 
 ```bash
-cd module-10-security-governance/labs
-kubectl apply -f injected-app.yaml
-python redact.py
+cd module-10-security-governance/10-02-prompt-injection
+kubectl create namespace demo
+kubectl apply -f readonly-rbac.yaml -f injected-app.yaml
+python naive_summary.py
+python safer_summary.py
+
+cd ../10-03-secrets-and-pii-redaction
+python redact.py leaky.log
 ```
 
 | File | What it is |
 |------|------------|
-| `injected-app.yaml` | A pod that writes a fake "note to the AI" in its logs |
-| `redact.py` | Simple secret and PII redaction example |
+| `10-02-.../injected-app.yaml` | A pod that writes a fake "note to the AI" in its logs |
+| `10-02-.../naive_summary.py`, `safer_summary.py` | The vulnerable and the safer log summarizer |
+| `10-03-.../redact.py`, `leaky.log` | Simple secret and PII redaction example, and a log to try it on |
+| `10-05-.../ai-audit.log` | A sample audit log to query with `jq` |
 
 
 1. Deploy a sample app that writes this line to its logs:

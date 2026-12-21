@@ -1,6 +1,6 @@
 # Module 12: Career Paths & What's Next
 
-**Duration:** ~25 minutes | **Level:** All | **Hands-on:** Personal skills roadmap
+**Video:** about 14 minutes | **Level:** All | **Hands-on:** Personal skills roadmap
 
 ## Overview
 
@@ -17,12 +17,12 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 12.1 | AI career paths for infra engineers | 8 min |
-| 12.2 | A skills roadmap for the next 6 months | 7 min |
-| 12.3 | Showcasing the capstone in your portfolio and interviews | 6 min |
-| 12.4 | Where to go next | 4 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 12.1 | AI career paths for infra engineers | - |
+| 12.2 | A skills roadmap for the next six months | - |
+| 12.3 | Showcasing the capstone in your portfolio and interviews | [`../module-11-capstone-ai-ops-assistant/ai-ops-assistant/`](../module-11-capstone-ai-ops-assistant/ai-ops-assistant/) `README.md` (a portfolio README to copy) |
+| 12.4 | Where to go next | - |
 
 ## Career Paths
 

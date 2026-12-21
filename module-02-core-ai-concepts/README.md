@@ -1,6 +1,6 @@
 # Module 02: Core AI Concepts, Without the Math
 
-**Duration:** ~41 minutes | **Level:** Beginner | **Hands-on:** Quiz (8 questions)
+**Video:** about 12 minutes | **Level:** Beginner | **Hands-on:** None, concepts only (the quiz is on Udemy)
 
 ## Overview
 
@@ -18,14 +18,13 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 2.1 | AI vs ML vs Deep Learning vs GenAI | 8 min |
-| 2.2 | How machines learn: data, features, labels | 6 min |
-| 2.3 | Supervised learning | 6 min |
-| 2.4 | Unsupervised learning (plus a quick word on reinforcement learning) | 6 min |
-| 2.5 | Training vs inference, the key distinction | 8 min |
-| 2.6 | What a model physically is | 7 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 2.1 | AI vs ML vs deep learning vs generative AI | - |
+| 2.2 | How machines learn: data, features and labels | - |
+| 2.3 | Supervised, unsupervised and reinforcement learning | - |
+| 2.4 | Training vs inference, the key distinction | - |
+| 2.5 | What a model physically is | - |
 
 ## Key Concepts
 

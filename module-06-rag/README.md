@@ -1,6 +1,6 @@
 # Module 06: RAG and Fine-Tuning
 
-**Duration:** ~102 minutes | **Level:** Intermediate | **Hands-on:** Runbook assistant, LLM-as-judge evals, LoRA fine-tuning lab
+**Video:** about 18 minutes | **Level:** Intermediate | **Hands-on:** Runbook assistant, LLM-as-judge evals, LoRA fine-tuning lab
 
 ## Overview
 
@@ -25,18 +25,17 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 6.1 | Why RAG: LLMs don't know your runbooks | 6 min |
-| 6.2 | RAG architecture end to end | 8 min |
-| 6.3 | Embedding models and vector databases | 10 min |
-| 6.4 | Chunking strategies | 8 min |
-| 6.5 | Retrieval, reranking and agentic retrieval | 10 min |
-| 6.6 | Lab part 1: ingest runbooks and postmortems | 12 min |
-| 6.7 | Lab part 2: query and generate answers | 10 min |
-| 6.8 | Lab part 3: add source citations | 8 min |
-| 6.9 | Evaluating LLM apps: test sets, LLM-as-judge and A/B tests | 12 min |
-| 6.10 | Lab: fine-tune a small model with LoRA | 18 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 6.1 | Why RAG: LLMs don't know your runbooks | - |
+| 6.2 | RAG architecture end to end | - |
+| 6.3 | Vector databases and chunking strategies | - |
+| 6.4 | Retrieval, reranking and agentic retrieval | - |
+| 6.5 | Lab part 1: ingest runbooks and postmortems | [`06-05-runbook-assistant/`](06-05-runbook-assistant/) part 1: `ingest.py` |
+| 6.6 | Lab part 2: query, answer and cite sources | [`06-05-runbook-assistant/`](06-05-runbook-assistant/) part 2: `ask.py` (same folder as 6.5) |
+| 6.7 | Evaluating LLM apps: test sets, LLM-as-judge and A/B tests | [`06-05-runbook-assistant/`](06-05-runbook-assistant/) `eval.py` (same folder as 6.5) |
+| 6.8 | When to fine-tune, and how LoRA works | - |
+| 6.9 | Lab: fine-tune a small model with LoRA | Google Colab: the notebook cells are in the module notes |
 
 ## Key Concepts
 
@@ -136,10 +135,10 @@ flowchart LR
 
 **Goal:** Build an assistant that answers operational questions from a set of runbooks and postmortems, citing its sources.
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`06-05-runbook-assistant/`](06-05-runbook-assistant/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
 
 ```bash
-cd module-06-rag/labs
+cd module-06-rag/06-05-runbook-assistant
 python ingest.py
 python ask.py How do I fail over the primary database?
 python eval.py
@@ -157,7 +156,7 @@ The first `python ingest.py` downloads Chroma's small embedding model (about 80 
 | `llm.py` | Copy of the Module 5 helper |
 
 
-**Sample data:** Use the sample runbooks and postmortems in `labs/sample-docs/`, or your own sanitized documents in Markdown.
+**Sample data:** Use the sample runbooks and postmortems in `06-05-runbook-assistant/sample-docs/`, or your own sanitized documents in Markdown.
 
 **Free track:** Chroma's default embedding model runs locally, and the answer step can use `chat()` from `llm.py` (Module 5) with `LLM_PROVIDER=ollama`.
 
@@ -208,7 +207,7 @@ Every change to a prompt, model, chunking or embedding can make answers better o
 # eval.py: run the test set and let a second model grade each answer
 import json, yaml
 from llm import chat          # from Module 5
-from ask import answer        # labs/ask.py
+from ask import answer        # 06-05-runbook-assistant/ask.py
 
 JUDGE = ('You grade answers from an on-call assistant. Reply ONLY with JSON: '
          '{"pass": true or false, "reason": "one sentence"}. '

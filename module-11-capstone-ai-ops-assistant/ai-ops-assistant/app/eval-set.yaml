@@ -1,0 +1,19 @@
+# eval-set.yaml: questions with the facts a good answer must contain
+- question: How do I fail over the primary database?
+  expected_source: db-failover.md
+  must_mention: [promote the replica, update DNS]
+- question: What should I do when node disk usage is above 90%?
+  expected_source: disk-full.md
+  must_mention: [prune unused images, cordon and drain]
+- question: What caused the checkout outage last quarter?
+  expected_source: postmortem-checkout.md
+  must_mention: [OOMKilled, memory limit]
+- question: How do I fail over Redis?
+  expected_source: redis-failover.md
+  must_mention: [SENTINEL failover]
+- question: A pod shows OOMKilled after a deploy. What is the quickest safe fix?
+  expected_source: memory-limits.md
+  must_mention: [roll back]
+- question: How do I configure the office printer?
+  expected_source: none
+  must_refuse: true

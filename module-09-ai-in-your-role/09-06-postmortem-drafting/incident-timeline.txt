@@ -1,0 +1,11 @@
+13:55 deploy: checkout-api v2.3 rolled out (adds in-memory cache)
+14:02 alert: CheckoutHighErrorRate firing (error rate 18%)
+14:03 #inc-checkout: priya: ack, looking
+14:05 priya: checkout pods restarting, 3 of 4 OOMKilled
+14:07 sam: cart-api timing out calling checkout
+14:09 priya: memory limit is still 256Mi, cache needs more
+14:11 priya: rolling back to v2.2
+14:14 deploy: checkout-api v2.2 rolled out
+14:17 alert: CheckoutHighErrorRate resolved
+14:20 sam: error rate back under 1%, customers able to pay again
+14:25 priya: follow-up: load test v2.3 with real cache size before redeploy

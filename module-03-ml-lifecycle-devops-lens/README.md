@@ -1,6 +1,6 @@
 # Module 03: The ML Lifecycle Through a DevOps Lens
 
-**Duration:** ~35 minutes | **Level:** Beginner | **Hands-on:** Train a tiny anomaly detector
+**Video:** about 10 minutes | **Level:** Beginner | **Hands-on:** Train a tiny anomaly detector
 
 ## Overview
 
@@ -20,13 +20,13 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 3.1 | The ML lifecycle: a loop that mirrors DevOps | 10 min |
-| 3.2 | Data is the new code | 5 min |
-| 3.3 | Evaluating models: precision and recall through alerting | 8 min |
-| 3.4 | Model drift: why ML needs Day-2 operations | 5 min |
-| 3.5 | Demo: train a tiny anomaly detector on CPU metrics | 7 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 3.1 | The ML lifecycle: a loop that mirrors DevOps | - |
+| 3.2 | Data is the new code | - |
+| 3.3 | Evaluating models: precision and recall through alerting | - |
+| 3.4 | Model drift: why ML needs Day-2 operations | - |
+| 3.5 | Demo: train a tiny anomaly detector on CPU metrics | [`03-05-anomaly-detector/`](03-05-anomaly-detector/) |
 
 ## Key Concepts
 

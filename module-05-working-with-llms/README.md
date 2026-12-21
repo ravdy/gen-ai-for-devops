@@ -1,6 +1,6 @@
 # Module 05: Working with LLMs Hands-On
 
-**Duration:** ~98 minutes | **Level:** Beginner–Intermediate | **Hands-on:** "Explain my error" CLI tool
+**Video:** about 14 minutes | **Level:** Beginner–Intermediate | **Hands-on:** "Explain my error" CLI tool
 
 ## Overview
 
@@ -20,17 +20,14 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 5.1 | Lab setup | 10 min |
-| 5.2 | Prompt and context engineering | 10 min |
-| 5.3 | System prompts and examples | 8 min |
-| 5.4 | Structured output for automation | 10 min |
-| 5.5 | Calling LLM APIs: Anthropic and OpenAI | 12 min |
-| 5.6 | AWS Bedrock hands-on (optional, paid) | 15 min |
-| 5.7 | Running open models locally with Ollama | 12 min |
-| 5.8 | Hosted API vs self-hosted models | 6 min |
-| 5.9 | Lab: "explain my error" CLI tool + `llm.py` helper | 15 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 5.1 | Lab setup and handling API keys safely | repo root: `.env.example`, `.gitignore` |
+| 5.2 | Prompt and context engineering | [`05-02-prompt-and-context-engineering/`](05-02-prompt-and-context-engineering/) |
+| 5.3 | Structured output for automation | [`05-03-structured-output/`](05-03-structured-output/) |
+| 5.4 | Calling LLM APIs, AWS Bedrock and local models | [`05-04-calling-llm-apis/`](05-04-calling-llm-apis/) |
+| 5.5 | Hosted API vs self-hosted models | - |
+| 5.6 | Lab: "explain my error" CLI tool and the llm.py helper | [`05-06-explain-my-error/`](05-06-explain-my-error/) |
 
 Azure OpenAI is covered as a reference table in this README instead of a video.
 
@@ -176,18 +173,20 @@ flowchart TD
 
 **Goal:** Build a command-line tool that takes the output of a failing command and returns a structured explanation.
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`05-03-structured-output/`](05-03-structured-output/), [`05-04-calling-llm-apis/`](05-04-calling-llm-apis/), [`05-06-explain-my-error/`](05-06-explain-my-error/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
 
 ```bash
-cd module-05-working-with-llms/labs
+cd module-05-working-with-llms/05-03-structured-output
 python structured.py
+
+cd ../05-06-explain-my-error
 kubectl apply -f broken.yaml 2>&1 | python explain.py
 python llm.py
 ```
 
 | File | What it is |
 |------|------------|
-| `structured.py` | Native structured output with a local model (lecture 5.4) |
+| `structured.py` | Native structured output with a local model (lecture 5.3) |
 | `providers.py` | Same question to Anthropic and OpenAI (optional, paid) |
 | `bedrock_call.py` | Call a model on AWS Bedrock (optional, paid) |
 | `bedrock-policy.json` | Minimum IAM policy for Bedrock |

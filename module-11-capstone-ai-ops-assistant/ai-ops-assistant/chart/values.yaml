@@ -1,0 +1,27 @@
+image:
+  repository: ai-ops-assistant
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits:   {memory: 1Gi}
+
+config:              # goes into the ConfigMap, never secrets
+  LLM_PROVIDER: ollama
+  OLLAMA_MODEL: llama3.2:3b
+  OLLAMA_HOST: http://host.docker.internal:11434
+  ANTHROPIC_MODEL: claude-opus-5-5
+  TOP_K: "6"
+  MAX_STEPS: "10"
+  REQUEST_TIMEOUT_S: "60"
+
+secretName: ai-ops-assistant-llm   # created by ExternalSecret or by hand
+
+watchNamespaces: [demo]            # the agent may read only these namespaces
+
+ingest:
+  schedule: "0 * * * *"           # re-index every hour
+
+serviceMonitor:
+  enabled: false                  # true when the Prometheus Operator is installed

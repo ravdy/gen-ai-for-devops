@@ -1,0 +1,5 @@
+# Accepted risks. Each entry needs a reason, an owner and a review date.
+# chromadb: code injection through the Chroma HTTP server API. This app uses the embedded
+# client only; no Chroma server runs or is exposed. Owner: platform team. Review by: 2027-03-31.
+CVE-2026-45829
+CVE-2026-45833

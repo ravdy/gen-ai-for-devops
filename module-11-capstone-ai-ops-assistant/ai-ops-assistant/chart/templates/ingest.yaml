@@ -1,0 +1,32 @@
+# Ingestion runs as its own Job at install, then hourly as a CronJob
+{{- define "ingest.pod" }}
+serviceAccountName: {{ .Release.Name }}
+restartPolicy: OnFailure
+securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+containers:
+- name: ingest
+  image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+  imagePullPolicy: {{ .Values.image.pullPolicy }}
+  command: [python, ingest/ingest.py]
+  envFrom: [{configMapRef: {name: {{ .Release.Name }}-config}}]
+  volumeMounts: [{name: index, mountPath: /data}]
+volumes:
+- name: index
+  persistentVolumeClaim: {claimName: {{ .Release.Name }}-index}
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata: {name: {{ .Release.Name }}-ingest-{{ .Release.Revision }}}
+spec:
+  template:
+    spec: {{- include "ingest.pod" . | nindent 6 }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: {{ .Release.Name }}-ingest}
+spec:
+  schedule: {{ .Values.ingest.schedule | quote }}
+  jobTemplate:
+    spec:
+      template:
+        spec: {{- include "ingest.pod" . | nindent 10 }}

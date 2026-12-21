@@ -1,6 +1,6 @@
 # Module 01: Why AI Matters for Cloud, DevOps & SRE Engineers
 
-**Duration:** ~63 minutes (you watch only the setup video for your OS, so about 45) | **Level:** Beginner | **Hands-on:** Lab setup + your first AI call
+**Video:** about 23 minutes | **Level:** Beginner | **Hands-on:** Lab setup + your first AI call
 
 ## Overview
 
@@ -19,16 +19,17 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 1.1 | Welcome & who this course is for | 4 min |
-| 1.2 | How AI is changing infra roles | 8 min |
-| 1.3 | New roles on the market | 7 min |
-| 1.4 | Course roadmap, lab setup overview & capstone preview | 6 min |
-| 1.5 | Set up your lab machine: Windows (WSL2) | 12 min |
-| 1.6 | Set up your lab machine: macOS | 8 min |
-| 1.7 | Set up your lab machine: Linux (Ubuntu) | 8 min |
-| 1.8 | Your first AI call | 10 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 1.1 | Welcome and who this course is for | - |
+| 1.2 | How AI is changing infra roles | - |
+| 1.3 | New roles on the market | - |
+| 1.4 | Course roadmap, capstone preview and lab setup overview | - |
+| 1.5 | Set up your lab machine: Windows (WSL2) | - |
+| 1.6 | Set up your lab machine: macOS | - |
+| 1.7 | Set up your lab machine: Linux (Ubuntu) | - |
+| 1.8 | Finish the setup: cluster, models and course files | repo root: `SETUP.md`, `requirements.txt`, `.env.example`, `scripts/check-setup.sh` |
+| 1.9 | Your first AI call | commands only (in the module notes) |
 
 Watch **only one** of lectures 1.5, 1.6 or 1.7: the one for your operating system.
 
@@ -83,7 +84,7 @@ In Module 11 you will build an **AI Ops Assistant** that:
 - Runs as a container on Kubernetes, deployed via GitHub Actions and ArgoCD
 - Exposes token, latency and cost metrics to Prometheus and Grafana
 
-## Set Up Your Lab Machine (Lectures 1.5 to 1.7)
+## Set Up Your Lab Machine (Lectures 1.5 to 1.8)
 
 Follow **[SETUP.md](../SETUP.md)** alongside the video for your operating system. It installs:
 
@@ -101,7 +102,7 @@ When you finish, this must pass from the course folder:
 bash scripts/check-setup.sh
 ```
 
-## Lab: Your First AI Call (Lecture 1.8)
+## Lab: Your First AI Call (Lecture 1.9)
 
 **Goal:** Run a model on your own machine, for free, and ask it to explain a real Kubernetes error. No account or API key needed.
 

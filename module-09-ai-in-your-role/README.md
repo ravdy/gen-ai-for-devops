@@ -1,6 +1,6 @@
 # Module 09: Bringing AI Into Your Current Role
 
-**Duration:** ~77 minutes | **Level:** Intermediate | **Hands-on:** 4 real-world use-case demos
+**Video:** about 25 minutes | **Level:** Intermediate | **Hands-on:** 4 real-world use-case demos
 
 ## Overview
 
@@ -21,16 +21,16 @@ By the end of this module, you will be able to:
 
 ## Lectures
 
-| # | Lecture | Duration |
-|---|---------|----------|
-| 9.1 | A framework for picking good AI use cases | 8 min |
-| 9.2 | Use case: log and alert summarization (demo) | 10 min |
-| 9.3 | Use case: incident triage assistant (demo) | 10 min |
-| 9.4 | Use case: generating Terraform, Helm and pipeline code, with review (incl. AI coding agents) | 12 min |
-| 9.5 | Use case: AI code review in CI with GitHub Actions (demo) | 12 min |
-| 9.6 | Use case: postmortem drafting | 7 min |
-| 9.7 | Use case: a Slack ChatOps bot (demo) | 10 min |
-| 9.8 | Validating output, measuring ROI, and pitching it to your manager | 8 min |
+| # | Lecture | Lab folder |
+|---|---------|------------|
+| 9.1 | A framework for picking good AI use cases | - |
+| 9.2 | Use case: log and alert summarization | [`09-02-log-and-alert-summarization/`](09-02-log-and-alert-summarization/) |
+| 9.3 | Use case: incident triage assistant | [`09-03-incident-triage-assistant/`](09-03-incident-triage-assistant/) reuses your 6.5 and 7.5 folders |
+| 9.4 | Use case: generating Terraform, Helm and pipeline code safely | [`09-04-generating-iac-safely/`](09-04-generating-iac-safely/) |
+| 9.5 | Use case: AI code review in CI with GitHub Actions | [`09-05-ai-code-review-in-ci/`](09-05-ai-code-review-in-ci/) |
+| 9.6 | Use case: postmortem drafting | [`09-06-postmortem-drafting/`](09-06-postmortem-drafting/) |
+| 9.7 | Use case: a Slack ChatOps bot | [`09-07-slack-chatops-bot/`](09-07-slack-chatops-bot/) runs inside your 6.5 folder |
+| 9.8 | Measuring ROI and pitching AI to your manager | - |
 
 ## Key Concepts
 
@@ -76,20 +76,22 @@ quadrantChart
 
 ## Demos
 
-**Lab files:** everything for this lab is in [`labs/`](labs/). Open a terminal in the course folder, activate the virtual environment (`source .venv/bin/activate`), then go to the lab folder:
+**Lab files:** [`09-02-log-and-alert-summarization/`](09-02-log-and-alert-summarization/), [`09-04-generating-iac-safely/`](09-04-generating-iac-safely/), [`09-05-ai-code-review-in-ci/`](09-05-ai-code-review-in-ci/), [`09-06-postmortem-drafting/`](09-06-postmortem-drafting/), [`09-07-slack-chatops-bot/`](09-07-slack-chatops-bot/). Open a terminal in your copy of the course repo, activate the virtual environment (`source .venv/bin/activate`), then go to the lecture's folder:
 
 ```bash
-cd module-09-ai-in-your-role/labs
+cd module-09-ai-in-your-role/09-02-log-and-alert-summarization
 python summarize.py sample-errors.txt
 ```
 
 | File | What it is |
 |------|------------|
-| `summarize.py` | Log and alert summarizer (free track via `llm.py`) |
-| `sample-errors.txt` | Sample deduplicated error lines to try it on |
-| `github-actions/` | AI code review workflow and script; copy into your own repo |
-| `slackbot.py` | Slack ChatOps bot; copy `ask.py`, `llm.py` and `vectordb/` from Module 6 first |
-| `llm.py` | Copy of the Module 5 helper |
+| `09-02-.../summarize.py` | Log and alert summarizer (free track via `llm.py`) |
+| `09-02-.../sample-errors.txt` | Sample deduplicated error lines to try it on |
+| `09-05-.../github-actions/` | AI code review workflow and script; copy into your own repo |
+| `09-07-.../slackbot.py` | Slack ChatOps bot; copy it into your Module 6 `06-05-runbook-assistant/` folder and run it there |
+| `llm.py` | Copy of the Module 5 helper, in each folder that needs it |
+
+Every folder has a `README.md` with the exact commands from its lecture.
 
 
 ### 9.2 Log & Alert Summarization

@@ -1,0 +1,10 @@
+fastapi==0.168.3
+uvicorn==0.58.0
+chromadb==1.5.9
+ollama==0.6.5
+anthropic==2.23.0
+kubernetes==37.0.3
+python-dotenv==1.2.4
+pyyaml==6.0.5
+prometheus-client==0.27.0
+tokenizers==0.23.3                # chromadb needs tokenizers below 1.0

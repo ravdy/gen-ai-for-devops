@@ -1,0 +1,4 @@
+Write a Kubernetes Deployment for nginx 1.27 named web, 2 replicas.
+Rules: apps/v1, CPU and memory requests and limits, a readiness probe on port 80,
+run as non-root, readOnlyRootFilesystem true, no hostPath.
+Output only the YAML, no explanation, no code fences.

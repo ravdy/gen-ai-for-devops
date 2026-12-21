@@ -1,0 +1,5 @@
+.env
+vectordb/
+models/
+__pycache__/
+*.pyc

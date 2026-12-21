@@ -1,0 +1,33 @@
+# .github/workflows/ci.yaml
+name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: {contents: read, packages: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check app ingest
+      - name: RAG evaluation gate
+        run: |
+          python ingest/ingest.py
+          cd app && python eval.py
+        env:
+          VECTORDB_PATH: ${{ github.workspace }}/vectordb
+          LLM_PROVIDER: anthropic
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Copy the embedding model into the build context
+        run: mkdir -p models && cp -R ~/.cache/chroma/onnx_models/all-MiniLM-L6-v2/. models/   # downloaded by the ingest step
+      - name: Build image
+        run: docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} .
+      - name: Scan image
+        run: trivy image --exit-code 1 --severity CRITICAL ghcr.io/${{ github.repository }}:${{ github.sha }}
+      - name: Push image
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
+      # last step: update image.tag in the GitOps repo (a PR or a commit), and ArgoCD rolls it out

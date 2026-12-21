@@ -1,0 +1,8 @@
+Task: Explain the root cause of this error and suggest one next step.
+
+Context:
+  Last State: Terminated, Reason: OOMKilled, Exit Code: 137
+  Limits: memory: 256Mi
+  Restart Count: 7
+
+Output format: JSON with fields cause, next_step, confidence (low, medium, high).

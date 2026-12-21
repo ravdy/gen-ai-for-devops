@@ -1,0 +1,16 @@
+# deploy/argocd-app.yaml: ArgoCD keeps the cluster in sync with the chart in Git
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: ai-ops-assistant, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<you>/ai-ops-assistant
+    targetRevision: main
+    path: chart
+    helm:
+      valueFiles: [values.yaml]
+  destination: {server: https://kubernetes.default.svc, namespace: ai-ops}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
